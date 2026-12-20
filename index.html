@@ -282,6 +282,20 @@
         .painel-inferior { height: auto; min-height: 280px; padding-bottom: max(28px, env(safe-area-inset-bottom)); }
         .container-acao { transform: none; margin-bottom: 6px; }
         .opcoes-radiais .btn-acao, .opcoes-radiaisNpc .btn-acao { font-size: 0.78rem; }
+
+        /* 🖼️ Personagem em cena: arte do Eduardo sobre o cenário,
+           aparece nos encontros e some ao voltar à exploração. */
+        .cena1 { background: radial-gradient(ellipse at 50% 35%, #4a4060 0%, #2c2638 55%, #17131f 100%); }
+        .cena-container { animation: none; }
+        .personagem-cena {
+            display: none;
+            max-height: 78%;
+            max-width: 72%;
+            object-fit: contain;
+            image-rendering: pixelated;
+            filter: drop-shadow(0 18px 24px rgba(0,0,0,0.65));
+            transition: opacity 0.8s ease;
+        }
     </style>
 </head>
 <body>
@@ -295,7 +309,8 @@
     <!-- 🌲 Tela da Cena 1 -->
     <div class="cena1">
         <div class="cena-container">
-            <h2 class="titulo-cena">Cena 1</h2>
+            <h2 class="titulo-cena" id="tituloCena">Floresta Ocre</h2>
+            <img id="personagemCena" class="personagem-cena" src="mulher-misteriosa.png" alt="">
         </div>
       
         <div class="painel-inferior">
@@ -415,10 +430,28 @@
             if (eventoEscolhido.tipo === "npc" || eventoEscolhido.tipo === "estrutura") {
                 estadoPartida.estado = "encontro";
                 estadoPartida.flags.encontrou_mulher = true;
+                mostrarPersonagem();
                 document.querySelector(".opcoes-radiais").style.display = "none";
                 document.querySelector(".opcoes-radiaisNpc").style.display = "flex";
                 efeitoDigitacao(eventoEscolhido.texto, "d20");
             }
+        }
+
+
+        function mostrarPersonagem() {
+            let img = document.getElementById("personagemCena");
+            document.getElementById("tituloCena").style.display = "none";
+            img.style.display = "block";
+            img.style.opacity = "0";
+            requestAnimationFrame(function() { img.style.opacity = "1"; });
+        }
+        function esconderPersonagem() {
+            let img = document.getElementById("personagemCena");
+            img.style.opacity = "0";
+            setTimeout(function() {
+                img.style.display = "none";
+                document.getElementById("tituloCena").style.display = "block";
+            }, 500);
         }
 
         // 💬 Primeiro encontro: a Mulher Misteriosa.
@@ -508,6 +541,7 @@
         }
 
         function voltarParaExploracao(texto) {
+            esconderPersonagem();
             estadoPartida.estado = "exploracao";
             document.getElementById("opcoesDialogo").style.display = "none";
             document.querySelector(".opcoes-radiaisNpc").style.display = "none";
@@ -562,7 +596,7 @@
 
         // 🔄 Atualização em tempo real: confere a versão publicada e,
         // se houver uma mais nova, oferece recarregar sem cache.
-        const VERSAO_ATUAL = "0.1.3";
+        const VERSAO_ATUAL = "0.2.0";
         function verificarAtualizacao() {
             fetch("version.json?t=" + Date.now(), { cache: "no-store" })
                 .then(r => r.ok ? r.json() : null)
@@ -586,6 +620,6 @@
             navigator.serviceWorker.register('sw.js').catch(function() {});
         }
     </script>
-    <div style="position:fixed;right:8px;bottom:6px;font-size:0.65rem;color:rgba(255,255,255,0.35);font-family:'Crimson Text',serif;pointer-events:none;z-index:10;">Samsara Zero · v0.1.3</div>
+    <div style="position:fixed;right:8px;bottom:6px;font-size:0.65rem;color:rgba(255,255,255,0.35);font-family:'Crimson Text',serif;pointer-events:none;z-index:10;">Samsara Zero · v0.2.0</div>
 </body>
 </html>
