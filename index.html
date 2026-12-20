@@ -323,7 +323,7 @@
             display: none;
             width: 46%;
             height: 26px;
-            margin-top: -14px;
+            margin-top: -30px;
             background: radial-gradient(ellipse at center, rgba(0,0,0,0.55) 0%, transparent 70%);
             animation: pulsoSombra 4.6s ease-in-out infinite;
         }
@@ -356,7 +356,7 @@
             <h2 class="titulo-cena" id="tituloCena">Floresta Ocre</h2>
             <div class="nevoa" style="bottom:18%;"></div>
             <div class="nevoa n2" style="bottom:6%;"></div>
-            <img id="personagemCena" class="personagem-cena" src="mulher-misteriosa.webp?v=0.2.7" alt="">
+            <img id="personagemCena" class="personagem-cena" src="mulher-misteriosa.webp?v=0.2.8" alt="">
             <div id="sombraPersonagem" class="sombra-personagem"></div>
         </div>
       
@@ -647,7 +647,7 @@
         // 🔄 Atualização em tempo real: confere a versão publicada ao abrir,
         // ao voltar para a aba e a cada 30s. Só avisa se for mais nova,
         // uma vez só, com botão de atualizar e de dispensar.
-        const VERSAO_ATUAL = "0.2.7";
+        const VERSAO_ATUAL = "0.2.8";
         let avisoAtualizacaoMostrado = false;
         function versaoMaisNova(publicada, atual) {
             let p = publicada.split(".").map(Number);
@@ -701,6 +701,6 @@
             navigator.serviceWorker.register('sw.js').catch(function() {});
         }
     </script>
-    <div style="position:fixed;right:8px;bottom:6px;font-size:0.65rem;color:rgba(255,255,255,0.35);font-family:'Crimson Text',serif;pointer-events:none;z-index:10;">Samsara Zero · v0.2.7</div>
+    <div style="position:fixed;right:8px;bottom:6px;font-size:0.65rem;color:rgba(255,255,255,0.35);font-family:'Crimson Text',serif;pointer-events:none;z-index:10;">Samsara Zero · v0.2.8</div>
 </body>
 </html>
