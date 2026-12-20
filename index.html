@@ -296,6 +296,41 @@
             filter: drop-shadow(0 18px 24px rgba(0,0,0,0.65));
             transition: opacity 0.8s ease;
         }
+
+        /* 🌫️ Presença viva: respiração/balanço sutil do personagem,
+           névoa deslizando no cenário e sombra pulsando no chão. */
+        @keyframes respiracao {
+            0%, 100% { transform: translateY(0) rotate(-0.4deg) scale(1); }
+            50% { transform: translateY(-7px) rotate(0.4deg) scale(1.012); }
+        }
+        .personagem-cena { animation: respiracao 4.6s ease-in-out infinite; transform-origin: 50% 100%; }
+        .nevoa {
+            position: absolute;
+            left: -40%;
+            width: 180%;
+            height: 90px;
+            background: radial-gradient(ellipse at center, rgba(200,190,220,0.16) 0%, transparent 70%);
+            pointer-events: none;
+            animation: deslizarNevoa 26s linear infinite;
+        }
+        .nevoa.n2 { animation-duration: 38s; animation-direction: reverse; opacity: 0.7; }
+        @keyframes deslizarNevoa {
+            0% { transform: translateX(-6%); }
+            50% { transform: translateX(6%); }
+            100% { transform: translateX(-6%); }
+        }
+        .sombra-personagem {
+            display: none;
+            width: 46%;
+            height: 26px;
+            margin-top: -14px;
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0.55) 0%, transparent 70%);
+            animation: pulsoSombra 4.6s ease-in-out infinite;
+        }
+        @keyframes pulsoSombra {
+            0%, 100% { transform: scaleX(1); opacity: 0.9; }
+            50% { transform: scaleX(0.88); opacity: 0.65; }
+        }
     </style>
 </head>
 <body>
@@ -310,7 +345,10 @@
     <div class="cena1">
         <div class="cena-container">
             <h2 class="titulo-cena" id="tituloCena">Floresta Ocre</h2>
+            <div class="nevoa" style="bottom:18%;"></div>
+            <div class="nevoa n2" style="bottom:6%;"></div>
             <img id="personagemCena" class="personagem-cena" src="mulher-misteriosa.png" alt="">
+            <div id="sombraPersonagem" class="sombra-personagem"></div>
         </div>
       
         <div class="painel-inferior">
@@ -442,6 +480,7 @@
             let img = document.getElementById("personagemCena");
             document.getElementById("tituloCena").style.display = "none";
             img.style.display = "block";
+            document.getElementById("sombraPersonagem").style.display = "block";
             img.style.opacity = "0";
             requestAnimationFrame(function() { img.style.opacity = "1"; });
         }
@@ -450,6 +489,7 @@
             img.style.opacity = "0";
             setTimeout(function() {
                 img.style.display = "none";
+                document.getElementById("sombraPersonagem").style.display = "none";
                 document.getElementById("tituloCena").style.display = "block";
             }, 500);
         }
@@ -596,7 +636,7 @@
 
         // 🔄 Atualização em tempo real: confere a versão publicada e,
         // se houver uma mais nova, oferece recarregar sem cache.
-        const VERSAO_ATUAL = "0.2.0";
+        const VERSAO_ATUAL = "0.2.1";
         function verificarAtualizacao() {
             fetch("version.json?t=" + Date.now(), { cache: "no-store" })
                 .then(r => r.ok ? r.json() : null)
@@ -620,6 +660,6 @@
             navigator.serviceWorker.register('sw.js').catch(function() {});
         }
     </script>
-    <div style="position:fixed;right:8px;bottom:6px;font-size:0.65rem;color:rgba(255,255,255,0.35);font-family:'Crimson Text',serif;pointer-events:none;z-index:10;">Samsara Zero · v0.2.0</div>
+    <div style="position:fixed;right:8px;bottom:6px;font-size:0.65rem;color:rgba(255,255,255,0.35);font-family:'Crimson Text',serif;pointer-events:none;z-index:10;">Samsara Zero · v0.2.1</div>
 </body>
 </html>
