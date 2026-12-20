@@ -382,7 +382,7 @@
         /* 🌲 Floresta Ocre viva: fundo, galhos de primeiro plano
            balançando e folhas caindo sobre a cena. */
         .cena1 {
-            background-image: url('floresta-ocre.webp?v=0.4.0');
+            background-image: url('floresta-ocre.webp?v=0.4.1');
             background-size: cover;
             background-position: center 30%;
         }
@@ -394,9 +394,9 @@
             image-rendering: pixelated;
             filter: drop-shadow(0 10px 14px rgba(0,0,0,0.45));
         }
-        .galho-esq { width: 78%; left: -9%; top: -2%; transform-origin: 0% 50%; animation: balancarGalho 7s ease-in-out infinite; }
-        .galho-dir { width: 72%; right: -9%; top: 7%; transform-origin: 100% 50%; animation: balancarGalho 8.4s ease-in-out -3s infinite reverse; }
-        .ramo-pendente { width: 27%; right: 2%; top: -4%; transform-origin: 50% 0%; animation: balancarRamo 6.2s ease-in-out infinite; }
+        .galho-esq { width: 60%; left: -12%; top: -7%; transform-origin: 0% 50%; animation: balancarGalho 7s ease-in-out infinite; }
+        .galho-dir { width: 56%; right: -12%; top: -3%; transform-origin: 100% 50%; animation: balancarGalho 8.4s ease-in-out -3s infinite reverse; }
+        .ramo-pendente { width: 19%; right: -2%; top: -9%; transform-origin: 50% 0%; animation: balancarRamo 6.2s ease-in-out infinite; }
         @keyframes balancarGalho {
             0%, 100% { transform: rotate(-1.4deg) translateY(0); }
             50% { transform: rotate(1.4deg) translateY(5px); }
@@ -434,7 +434,7 @@
         .marionete .torso { width: 51%; left: 24.5%; top: 20%; }
         .marionete .braco-esq { width: 22%; left: 10%; top: 23%; }
         .marionete .braco-dir { width: 22%; left: 68%; top: 23%; }
-        .marionete .saia { width: 68%; left: 16%; top: 40%; }
+        .marionete .saia { width: 68%; left: 16%; top: 37.5%; }
     </style>
 </head>
 <body>
@@ -449,19 +449,19 @@
     <div class="cena1">
         <div class="cena-container">
             <h2 class="titulo-cena" id="tituloCena">Floresta Ocre</h2>
-            <img class="galho galho-esq" src="galho-esq.webp?v=0.4.0" alt="">
-            <img class="galho galho-dir" src="galho-dir.webp?v=0.4.0" alt="">
-            <img class="galho ramo-pendente" src="ramo-pendente.webp?v=0.4.0" alt="">
+            <img class="galho galho-esq" src="galho-esq.webp?v=0.4.1" alt="">
+            <img class="galho galho-dir" src="galho-dir.webp?v=0.4.1" alt="">
+            <img class="galho ramo-pendente" src="ramo-pendente.webp?v=0.4.1" alt="">
             <div id="folhasCaindo" class="folhas-caindo"></div>
             <div class="nevoa" style="bottom:18%;"></div>
             <div class="nevoa n2" style="bottom:6%;"></div>
             <div id="personagemCena" class="marionete">
-                <img class="parte pernas" src="mulher-pernas.webp?v=0.4.0" alt="">
-                <img class="parte braco-esq" src="mulher-braco-esq.webp?v=0.4.0" alt="">
-                <img class="parte braco-dir" src="mulher-braco-dir.webp?v=0.4.0" alt="">
-                <img class="parte saia" src="mulher-saia.webp?v=0.4.0" alt="">
-                <img class="parte torso" src="mulher-torso.webp?v=0.4.0" alt="">
-                <img class="parte cabeca" src="mulher-cabeca.webp?v=0.4.0" alt="">
+                <img class="parte pernas" src="mulher-pernas.webp?v=0.4.1" alt="">
+                <img class="parte braco-esq" src="mulher-braco-esq.webp?v=0.4.1" alt="">
+                <img class="parte braco-dir" src="mulher-braco-dir.webp?v=0.4.1" alt="">
+                <img class="parte saia" src="mulher-saia.webp?v=0.4.1" alt="">
+                <img class="parte torso" src="mulher-torso.webp?v=0.4.1" alt="">
+                <img class="parte cabeca" src="mulher-cabeca.webp?v=0.4.1" alt="">
             </div>
             <div id="sombraPersonagem" class="sombra-personagem"></div>
         </div>
@@ -753,7 +753,7 @@
         // 🔄 Atualização em tempo real: confere a versão publicada ao abrir,
         // ao voltar para a aba e a cada 30s. Só avisa se for mais nova,
         // uma vez só, com botão de atualizar e de dispensar.
-        const VERSAO_ATUAL = "0.4.0";
+        const VERSAO_ATUAL = "0.4.1";
         let avisoAtualizacaoMostrado = false;
         function versaoMaisNova(publicada, atual) {
             let p = publicada.split(".").map(Number);
@@ -813,7 +813,7 @@
             if (!caixa || caixa.children.length > 14) return;
             let folha = document.createElement("img");
             folha.className = "folha-caindo";
-            folha.src = "folha-" + (1 + Math.floor(Math.random() * 3)) + ".webp?v=0.4.0";
+            folha.src = "folha-" + (1 + Math.floor(Math.random() * 3)) + ".webp?v=0.4.1";
             folha.alt = "";
             folha.style.left = (Math.random() * 92) + "%";
             folha.style.width = (20 + Math.random() * 18) + "px";
@@ -823,6 +823,6 @@
         }
         setInterval(soltarFolha, 1100);
     </script>
-    <div style="position:fixed;right:8px;bottom:6px;font-size:0.65rem;color:rgba(255,255,255,0.35);font-family:'Crimson Text',serif;pointer-events:none;z-index:10;">Samsara Zero · v0.4.0</div>
+    <div style="position:fixed;right:8px;bottom:6px;font-size:0.65rem;color:rgba(255,255,255,0.35);font-family:'Crimson Text',serif;pointer-events:none;z-index:10;">Samsara Zero · v0.4.1</div>
 </body>
 </html>
