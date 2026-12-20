@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Samsara Zero</title>
+    <style>
+        /* ⚙️ Configuração global para remover o destaque de toque no mobile */
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+      
+        /* 📥 Importação das fontes */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Crimson+Text:wght@400;700&family=IM+Fell+English+SC&display=swap');
+        
+        /* ⚙️ Configuração global da página */
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Crimson Text', serif;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            background-color: gray; 
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* Animação da sombra interna */
+        @keyframes pulso-sombra {
+            0% { box-shadow: inset 0 0 90px black; }
+            50% { box-shadow: inset 0 0 130px black; } 
+            100% { box-shadow: inset 0 0 90px black; }
+        }
+
+        .cena-container {
+            flex: 1;
+            margin: 0 15px 0 15px;
+            background-color: transparent;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            width: 100%;
+            box-sizing: border-box;
+            animation: pulso-sombra 6s infinite ease-in-out;
+            transition: opacity 2s ease;
+        }
+
+        /* 📜 Painel Inferior: Organiza a caixa de texto e o menu */
+        .painel-inferior {
+            height: 280px;
+            background-color: black;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            justify-content: flex-end; 
+            padding: 15px;
+            padding-bottom: 35px; 
+            box-sizing: border-box;
+            width: 100%;
+            border-top: 2px solid;
+            border-image: linear-gradient(to right, transparent, gray, transparent) 1;
+            position: relative; 
+        }
+
+
+        /* 📝 Classes de Tipografia e Caixa Narrativa */
+        .texto-narrativa {
+            font-size: 0.9rem; 
+            line-height: 1.6;
+            text-align: center;
+            background-color: rgba(30, 30, 30, 0.8); 
+            padding: 15px 20px; 
+            border-radius: 8px; 
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+            margin-bottom: auto; 
+            width: 90%; 
+            box-sizing: border-box;
+        }
+
+        /* ⚓ A âncora do menu */
+        .container-acao {
+            position: relative; 
+            margin-top: 10px; 
+            width: 110px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: translateY(50px);
+        }
+
+        /* 🎬 Estilo do Prólogo */
+        .prologo {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: black;
+            color: white;
+            height: 100vh;
+            transition: opacity 2s ease;
+        }
+
+        /* 🌲 Estilo da Cena */
+        .cena1 {
+            display: none; 
+            background-color: gray;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;    
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        /* Títulos */
+        .titulo-cena {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        /* Botões Padrão */
+        .btn-acao {
+            font-family: 'IM Fell English SC', serif;
+            font-size: 1.4rem;
+            background-color: transparent;
+            color: white;
+            border: 1px solid white;
+            padding: 12px 24px;
+            margin: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-acao:active {
+            background-color: white;
+            color: black;
+            transform: scale(0.95);
+        }
+
+        /* Botão Principal Ampliado (110px) */
+        .btn-principal {
+            width: 110px;  
+            height: 110px; 
+            border: none; 
+            background: transparent;
+            outline: none; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            border-radius: 50%;
+        }
+
+        .btn-principal:active {
+            background-color: transparent; 
+            transform: scale(0.95); 
+        }
+
+        .icone-botao {
+            width: 100%;  
+            height: 100%; 
+            object-fit: contain; 
+            pointer-events: none;
+        }
+
+        /* Preparamos os botões do leque para a animação */
+                /* Preparamos os botões do leque para a animação */
+        .opcoes-radiais .btn-acao, .opcoes-radiaisNpc .btn-acao {
+            position: absolute;
+            top: 0; 
+            left: 0; 
+            z-index: -1;
+            opacity: 0; 
+            transform: translate(0, 0); 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            border-radius: 50%; 
+            width: 60px;       
+            height: 60px;      
+            font-size: 0.9rem; 
+        }
+
+
+        /* Raio de abertura ajustado para o botão central maior */
+        .container-acao.menu-aberto .radial-1 {
+            transform: translate(-85px, -25px); 
+            opacity: 1; z-index: 1;
+        }
+        .container-acao.menu-aberto .radial-2 {
+            transform: translate(-35px, -85px); 
+            opacity: 1; z-index: 1;
+        }
+        .container-acao.menu-aberto .radial-3 {
+            transform: translate(35px, -85px);  
+            opacity: 1; z-index: 1;
+        }
+        .container-acao.menu-aberto .radial-4 {
+            transform: translate(85px, -25px);  
+            opacity: 1; z-index: 1;
+        }
+
+
+        /* Posição do botão Interagir (Esquerda) */
+.container-acao.menu-aberto .radial-1Npc {
+    transform: translate(-60px, -60px); 
+    opacity: 1; 
+    z-index: 1;
+}
+
+/* Posição do botão Ignorar (Direita) */
+.container-acao.menu-aberto .radial-2Npc {
+    transform: translate(60px, -60px);  
+    opacity: 1; 
+    z-index: 1;
+}
+
+
+      
+
+        /* 💬 Opções de diálogo (etapas de conversa com NPCs) */
+        .opcoes-dialogo {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-top: 14px;
+            width: 90%;
+        }
+        .opcoes-dialogo .btn-acao {
+            width: 100%;
+            max-width: 340px;
+            margin: 0;
+            font-size: 1.15rem;
+            padding: 12px 18px;
+            background-color: rgba(30, 30, 30, 0.8);
+        }
+        .btn-acao.indisponivel { opacity: 0.45; }
+        .texto-narrativa { cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <!-- 🎬 Tela do Prólogo -->
+    <div class="prologo">
+        <p>Fala do Deus Artífice...</p>
+        <button class="btn-acao" onclick="iniciarJogo()">Acordar</button>
+    </div>
+
+    <!-- 🌲 Tela da Cena 1 -->
+    <div class="cena1">
+        <div class="cena-container">
+            <h2 class="titulo-cena">Cena 1</h2>
+        </div>
+      
+        <div class="painel-inferior">
+            <div id="d20" class="texto-narrativa" onclick="completarDigitacao()">Você está no início da floresta...</div>
+            <div id="opcoesDialogo" class="opcoes-dialogo"></div>
+            <div class="container-acao">
+                <button class="btn-acao btn-principal" onclick="abrirMenu()">
+        Ação
+                </button>
+                
+                <div class="opcoes-radiais">
+                    <button id="exp" class="btn-acao radial-1" onclick="explorar()">Explorar</button>
+                    <button class="btn-acao radial-2 indisponivel" onclick="indisponivel('Mochila')">Mochila</button>
+                    <button class="btn-acao radial-3 indisponivel" onclick="indisponivel('Magia')">Magia</button>
+                    <button class="btn-acao radial-4 indisponivel" onclick="indisponivel('Status')">Status</button>
+                </div>
+
+                <div class="opcoes-radiaisNpc" style="display: none;">
+                    <button class="btn-acao radial-1Npc" onclick="interagir()">Interagir</button>
+                    <button class="btn-acao radial-2Npc" onclick="ignorar()">Ignorar</button>
+                </div>
+            </div>
+        </div>
+    </div> <!-- 👈 A Cena 1 agora fecha no lugar certo, englobando o painel -->
+
+
+
+    <script>
+        // 🧭 Estado central da partida: a interface consulta daqui quais
+        // opções mostrar (prologo / exploracao / encontro / dialogo / transicao).
+        // As flags registram acontecimentos para escolhas futuras; o save
+        // em si entra depois, na ordem de desenvolvimento do projeto.
+        const estadoPartida = {
+            estado: "prologo",
+            flags: {},
+            ultimoEventoId: null
+        };
+
+        function abrirMenu() {
+            if (estadoPartida.estado !== "exploracao" && estadoPartida.estado !== "encontro") return;
+            let container = document.querySelector(".container-acao");
+            container.classList.toggle("menu-aberto");
+        }
+
+        function fecharMenu() {
+            document.querySelector(".container-acao").classList.remove("menu-aberto");
+        }
+
+        function iniciarJogo() {
+            if (estadoPartida.estado !== "prologo") return;
+            estadoPartida.estado = "transicao";
+            document.querySelector(".prologo").style.opacity = "0";
+            setTimeout(function() {
+                document.querySelector(".prologo").style.display = "none";
+                document.querySelector(".cena1").style.display = "flex";
+
+                setTimeout(function() {
+                    document.querySelector(".cena1").style.opacity = "1";
+                    estadoPartida.estado = "exploracao";
+                }, 50);
+            }, 2000);
+        }
+
+        // 🌲 Eventos da Cena 1 (Floresta Ocre). O sorteio usa pesos relativos:
+        // narrativo 50, npc 30, estrutura 20 (sem eventos de estrutura ainda,
+        // a categoria fica fora e o peso é redistribuído entre as demais).
+        const eventoscena01 = [
+            {
+                id: "arvores_iguais",
+                tipo: "narrativo",
+                texto: "Tudo ao redor parece igual, árvores e mais árvores",
+                peso: 50
+            },
+            {
+                id: "mulher_misteriosa",
+                tipo: "npc",
+                texto: "Uma mulher estranha no caminho...",
+                peso: 30
+            }
+        ];
+
+        function sortearEvento() {
+            // Depois de conversar ou ignorar, a mulher não volta a bloquear
+            // o caminho de imediato: ignorar é uma escolha legítima.
+            let disponiveis = eventoscena01.filter(evento => {
+                if (evento.id === "mulher_misteriosa" &&
+                    (estadoPartida.flags.conversou_mulher || estadoPartida.flags.ignorou_mulher)) {
+                    return false;
+                }
+                return true;
+            });
+
+            // Evita repetir o mesmo evento em seguida quando há alternativa.
+            let semRepetir = disponiveis.filter(evento => evento.id !== estadoPartida.ultimoEventoId);
+            if (semRepetir.length > 0) disponiveis = semRepetir;
+
+            let pesoTotal = disponiveis.reduce((soma, evento) => soma + evento.peso, 0);
+            let sorteio = Math.random() * pesoTotal;
+            for (let evento of disponiveis) {
+                sorteio -= evento.peso;
+                if (sorteio < 0) return evento;
+            }
+            return disponiveis[disponiveis.length - 1];
+        }
+
+        function explorar() {
+            if (estadoPartida.estado !== "exploracao") return;
+            fecharMenu();
+
+            let eventoEscolhido = sortearEvento();
+            estadoPartida.ultimoEventoId = eventoEscolhido.id;
+
+            if (eventoEscolhido.tipo === "narrativo") {
+                efeitoDigitacao(eventoEscolhido.texto, "d20");
+            }
+
+            if (eventoEscolhido.tipo === "npc" || eventoEscolhido.tipo === "estrutura") {
+                estadoPartida.estado = "encontro";
+                estadoPartida.flags.encontrou_mulher = true;
+                document.querySelector(".opcoes-radiais").style.display = "none";
+                document.querySelector(".opcoes-radiaisNpc").style.display = "flex";
+                efeitoDigitacao(eventoEscolhido.texto, "d20");
+            }
+        }
+
+        // 💬 Primeiro encontro: a Mulher Misteriosa.
+        // Diálogo em objetos: cada etapa tem fala, opções e destino.
+        const dialogoMulherMisteriosa = {
+            id: "mulher_misteriosa",
+            etapas: {
+                inicio: {
+                    personagem: "Mulher Misteriosa",
+                    texto: "“Estou apenas de passagem…”",
+                    opcoes: [
+                        { texto: "Perguntar sobre a floresta", proximaEtapa: "aviso_floresta" },
+                        { texto: "Ignorar e seguir o caminho", encerrar: true, flag: "ignorou_mulher" }
+                    ]
+                },
+                aviso_floresta: {
+                    personagem: "Mulher Misteriosa",
+                    texto: "“Essa floresta é pacífica, mas perigosa de uma maneira que você não entenderia…”",
+                    opcoes: [
+                        { texto: "Perigosa como?", proximaEtapa: "despedida" },
+                        { texto: "Ignorar e seguir o caminho", encerrar: true, flag: "ignorou_mulher" }
+                    ]
+                },
+                despedida: {
+                    personagem: "Mulher Misteriosa",
+                    texto: "“Você verá…”",
+                    opcoes: [
+                        { texto: "Continuar", encerrar: true, flag: "conversou_mulher" }
+                    ]
+                }
+            }
+        };
+
+        function interagir() {
+            if (estadoPartida.estado !== "encontro") return;
+            fecharMenu();
+            estadoPartida.estado = "dialogo";
+            document.querySelector(".container-acao").style.display = "none";
+            mostrarEtapaDialogo(dialogoMulherMisteriosa, "inicio");
+        }
+
+        function ignorar() {
+            if (estadoPartida.estado !== "encontro") return;
+            fecharMenu();
+            estadoPartida.flags.ignorou_mulher = true;
+            voltarParaExploracao("Você segue o caminho, deixando a mulher para trás.");
+        }
+
+        function mostrarEtapaDialogo(dialogo, etapaId) {
+            let etapa = dialogo.etapas[etapaId];
+            let caixaOpcoes = document.getElementById("opcoesDialogo");
+            caixaOpcoes.innerHTML = "";
+            caixaOpcoes.style.display = "none";
+
+            // As opções só aparecem depois que a fala termina de ser digitada,
+            // para o toque que completa o texto não escolher uma resposta sem querer.
+            efeitoDigitacao(etapa.texto, "d20", function() {
+                caixaOpcoes.innerHTML = "";
+                etapa.opcoes.forEach(function(opcao) {
+                    let botao = document.createElement("button");
+                    botao.className = "btn-acao";
+                    botao.textContent = opcao.texto;
+                    botao.onclick = function() { escolherOpcaoDialogo(dialogo, opcao); };
+                    caixaOpcoes.appendChild(botao);
+                });
+                caixaOpcoes.style.display = "flex";
+            });
+        }
+
+        function escolherOpcaoDialogo(dialogo, opcao) {
+            if (estadoPartida.estado !== "dialogo") return;
+            if (opcao.flag) estadoPartida.flags[opcao.flag] = true;
+
+            if (opcao.proximaEtapa) {
+                mostrarEtapaDialogo(dialogo, opcao.proximaEtapa);
+                return;
+            }
+
+            if (opcao.encerrar) {
+                // Pequena pausa depois da última fala antes de devolver o controle.
+                estadoPartida.estado = "transicao";
+                document.getElementById("opcoesDialogo").style.display = "none";
+                setTimeout(function() {
+                    voltarParaExploracao("A floresta volta ao silêncio. Você está no início da floresta...");
+                }, 550);
+            }
+        }
+
+        function voltarParaExploracao(texto) {
+            estadoPartida.estado = "exploracao";
+            document.getElementById("opcoesDialogo").style.display = "none";
+            document.querySelector(".opcoes-radiaisNpc").style.display = "none";
+            document.querySelector(".opcoes-radiais").style.display = "flex";
+            document.querySelector(".container-acao").style.display = "flex";
+            fecharMenu();
+            if (texto) efeitoDigitacao(texto, "d20");
+        }
+
+        // Mochila, Magia e Status entram depois, na ordem do projeto.
+        function indisponivel(nome) {
+            fecharMenu();
+            efeitoDigitacao(nome + " ainda não está disponível.", "d20");
+        }
+
+        // ✍️ Efeito de digitação: uma digitação por vez, tocar no texto
+        // completa a frase, e o retorno avisa quando ela termina.
+        let digitacaoAtual = null;
+
+        function efeitoDigitacao(texto, idElemento, aoTerminar) {
+            let elemento = document.getElementById(idElemento);
+            if (digitacaoAtual) clearTimeout(digitacaoAtual.timer);
+
+            elemento.textContent = "";
+            let i = 0;
+            digitacaoAtual = { elemento: elemento, texto: texto, aoTerminar: aoTerminar, timer: null };
+
+            function proximaLetra() {
+                if (!digitacaoAtual || digitacaoAtual.elemento !== elemento) return;
+                if (i < texto.length) {
+                    elemento.textContent += texto.charAt(i);
+                    i++;
+                    digitacaoAtual.timer = setTimeout(proximaLetra, 30);
+                } else {
+                    let retorno = digitacaoAtual.aoTerminar;
+                    digitacaoAtual = null;
+                    if (retorno) retorno();
+                }
+            }
+
+            proximaLetra();
+        }
+
+        function completarDigitacao() {
+            if (!digitacaoAtual) return;
+            clearTimeout(digitacaoAtual.timer);
+            digitacaoAtual.elemento.textContent = digitacaoAtual.texto;
+            let retorno = digitacaoAtual.aoTerminar;
+            digitacaoAtual = null;
+            if (retorno) retorno();
+        }
+    </script>
+    <div style="position:fixed;right:8px;bottom:6px;font-size:0.65rem;color:rgba(255,255,255,0.35);font-family:'Crimson Text',serif;pointer-events:none;z-index:10;">Samsara Zero · v0.1.0</div>
+</body>
+</html>
