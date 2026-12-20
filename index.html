@@ -334,6 +334,12 @@
 
         /* 🩹 Altura explícita do personagem (não depende do carregamento) */
         .personagem-cena { height: min(58dvh, 520px); width: auto; max-height: none; }
+
+        /* 🩹 Sem vazamento horizontal: a névoa larga não pode empurrar
+           a página nem criar área cinza/zoom fantasma. */
+        html, body { overflow: hidden; max-width: 100vw; }
+        .cena1 { overflow: hidden; width: 100%; }
+        .cena-container { width: auto; margin: 0; overflow: hidden; }
     </style>
 </head>
 <body>
@@ -350,7 +356,7 @@
             <h2 class="titulo-cena" id="tituloCena">Floresta Ocre</h2>
             <div class="nevoa" style="bottom:18%;"></div>
             <div class="nevoa n2" style="bottom:6%;"></div>
-            <img id="personagemCena" class="personagem-cena" src="mulher-misteriosa.png?v=0.2.2" alt="">
+            <img id="personagemCena" class="personagem-cena" src="mulher-misteriosa.png?v=0.2.3" alt="">
             <div id="sombraPersonagem" class="sombra-personagem"></div>
         </div>
       
@@ -639,7 +645,7 @@
 
         // 🔄 Atualização em tempo real: confere a versão publicada e,
         // se houver uma mais nova, oferece recarregar sem cache.
-        const VERSAO_ATUAL = "0.2.2";
+        const VERSAO_ATUAL = "0.2.3";
         function verificarAtualizacao() {
             fetch("version.json?t=" + Date.now(), { cache: "no-store" })
                 .then(r => r.ok ? r.json() : null)
@@ -663,6 +669,6 @@
             navigator.serviceWorker.register('sw.js').catch(function() {});
         }
     </script>
-    <div style="position:fixed;right:8px;bottom:6px;font-size:0.65rem;color:rgba(255,255,255,0.35);font-family:'Crimson Text',serif;pointer-events:none;z-index:10;">Samsara Zero · v0.2.2</div>
+    <div style="position:fixed;right:8px;bottom:6px;font-size:0.65rem;color:rgba(255,255,255,0.35);font-family:'Crimson Text',serif;pointer-events:none;z-index:10;">Samsara Zero · v0.2.3</div>
 </body>
 </html>
