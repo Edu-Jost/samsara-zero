@@ -548,7 +548,29 @@
             digitacaoAtual = null;
             if (retorno) retorno();
         }
+
+        // 🔄 Atualização em tempo real: confere a versão publicada e,
+        // se houver uma mais nova, oferece recarregar sem cache.
+        const VERSAO_ATUAL = "0.1.2";
+        function verificarAtualizacao() {
+            fetch("version.json?t=" + Date.now(), { cache: "no-store" })
+                .then(r => r.ok ? r.json() : null)
+                .then(dados => {
+                    if (dados && dados.versao && dados.versao !== VERSAO_ATUAL) {
+                        let aviso = document.createElement("button");
+                        aviso.textContent = "Nova versão disponível — tocar para atualizar";
+                        aviso.style.cssText = "position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;background:rgba(0,0,0,0.9);color:#e8d9a0;border:1px solid #e8d9a0;border-radius:999px;padding:10px 18px;font-family:'Crimson Text',serif;font-size:1rem;";
+                        aviso.onclick = function() {
+                            location.replace(location.pathname + "?v=" + dados.versao);
+                        };
+                        document.body.appendChild(aviso);
+                    }
+                })
+                .catch(function() {});
+        }
+        verificarAtualizacao();
+        setInterval(verificarAtualizacao, 60000);
     </script>
-    <div style="position:fixed;right:8px;bottom:6px;font-size:0.65rem;color:rgba(255,255,255,0.35);font-family:'Crimson Text',serif;pointer-events:none;z-index:10;">Samsara Zero · v0.1.1</div>
+    <div style="position:fixed;right:8px;bottom:6px;font-size:0.65rem;color:rgba(255,255,255,0.35);font-family:'Crimson Text',serif;pointer-events:none;z-index:10;">Samsara Zero · v0.1.2</div>
 </body>
 </html>
