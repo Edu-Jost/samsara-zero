@@ -244,6 +244,33 @@
         }
         .btn-acao.indisponivel { opacity: 0.45; }
         .texto-narrativa { cursor: pointer; }
+
+        /* 🔧 Correção: botões do leque somem de verdade quando o menu está
+           fechado (antes os rótulos vazavam sobre o botão Ação) e ficam
+           centrados no botão principal antes de abrir. */
+        .opcoes-radiais .btn-acao, .opcoes-radiaisNpc .btn-acao {
+            top: 25px;
+            left: 25px;
+            visibility: hidden;
+            pointer-events: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.85);
+        }
+        .container-acao.menu-aberto .opcoes-radiais .btn-acao,
+        .container-acao.menu-aberto .opcoes-radiaisNpc .btn-acao {
+            visibility: visible;
+            pointer-events: auto;
+        }
+        .btn-principal {
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            background-color: rgba(0, 0, 0, 0.85);
+            position: relative;
+            z-index: 2;
+        }
     </style>
 </head>
 <body>
@@ -522,6 +549,6 @@
             if (retorno) retorno();
         }
     </script>
-    <div style="position:fixed;right:8px;bottom:6px;font-size:0.65rem;color:rgba(255,255,255,0.35);font-family:'Crimson Text',serif;pointer-events:none;z-index:10;">Samsara Zero · v0.1.0</div>
+    <div style="position:fixed;right:8px;bottom:6px;font-size:0.65rem;color:rgba(255,255,255,0.35);font-family:'Crimson Text',serif;pointer-events:none;z-index:10;">Samsara Zero · v0.1.1</div>
 </body>
 </html>
