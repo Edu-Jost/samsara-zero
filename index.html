@@ -382,7 +382,7 @@
         /* 🌲 Floresta Ocre viva: fundo, galhos de primeiro plano
            balançando e folhas caindo sobre a cena. */
         .cena1 {
-            background-image: url('floresta-ocre.webp?v=0.8.1');
+            background-image: url('floresta-ocre.webp?v=0.8.2');
             background-size: cover;
             background-position: center 30%;
         }
@@ -436,11 +436,11 @@
         .marionete .braco-dir { width: 22%; left: 68%; top: 23%; }
         .marionete .saia { width: 68%; left: 16%; top: 37.5%; }
 
-        /* 🌲 v0.8.1 Presença (consenso Muzy+GPT): esqueleto de proporção
+        /* 🌲 v0.8.2 Presença (consenso Muzy+GPT): esqueleto de proporção
            fixa 400:900, corpo inteiro no caminho, sombras nos pés. */
         .cena1 { background: none; }
         .cena-container {
-            background-image: url('floresta-ocre.webp?v=0.8.1');
+            background-image: url('floresta-ocre.webp?v=0.8.2');
             background-size: cover;
             background-position: center 42%;
             isolation: isolate;
@@ -496,7 +496,7 @@
             50% { transform: rotate(1.2deg) translateY(4px); }
         }
 
-        /* 🩹 v0.8.1 (auditoria GPT modelo máximo): largura da cena,
+        /* 🩹 v0.8.2 (auditoria GPT modelo máximo): largura da cena,
            encaixe da saia, sombra antiga fora, botão redondo. */
         .cena1 { height: 100dvh; }
         .cena-container { width: 100%; min-height: 0; container-type: size; }
@@ -507,11 +507,11 @@
         #sombraPersonagem { display: none !important; }
         .btn-principal { flex-shrink: 0; margin-left: 0; margin-right: 0; }
 
-        /* 🎣 v0.8.1 Águas Silenciosas — menu inicial e pesca */
+        /* 🎣 v0.8.2 Águas Silenciosas — menu inicial e pesca */
         #menuInicial {
             position: fixed; inset: 0; z-index: 40;
             display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px;
-            background-image: linear-gradient(rgba(10,8,16,0.45), rgba(10,8,16,0.72)), url('floresta-ocre.webp?v=0.8.1');
+            background-image: linear-gradient(rgba(10,8,16,0.45), rgba(10,8,16,0.72)), url('floresta-ocre.webp?v=0.8.2');
             background-size: cover; background-position: center 35%;
         }
         #menuInicial[hidden], #telaPesca[hidden] { display: none; }
@@ -561,7 +561,7 @@
 
     <!-- 🎬 Tela do Prólogo -->
     
-    <!-- 🎣 Menu inicial e pesca (v0.8.1) -->
+    <!-- 🎣 Menu inicial e pesca (v0.8.2) -->
     <section id="menuInicial">
         <h1 class="logo-jogo">Samsara Zero</h1>
         <p class="subtitulo-menu">a floresta espera</p>
@@ -590,21 +590,21 @@
     <div class="cena1">
         <div class="cena-container">
             <h2 class="titulo-cena" id="tituloCena">Floresta Ocre</h2>
-            <img class="galho galho-esq" src="galho-esq.webp?v=0.8.1" alt="">
-            <img class="galho galho-dir" src="galho-dir.webp?v=0.8.1" alt="">
-            <img class="galho ramo-pendente" src="ramo-pendente.webp?v=0.8.1" alt="">
+            <img class="galho galho-esq" src="galho-esq.webp?v=0.8.2" alt="">
+            <img class="galho galho-dir" src="galho-dir.webp?v=0.8.2" alt="">
+            <img class="galho ramo-pendente" src="ramo-pendente.webp?v=0.8.2" alt="">
             <div id="folhasCaindo" class="folhas-caindo"></div>
             <div class="nevoa" style="bottom:18%;"></div>
             <div class="nevoa n2" style="bottom:6%;"></div>
             <div id="personagemCena" class="marionete">
                 <div class="sombra-projetada"></div>
                 <div class="sombra-contato"></div>
-                <img class="parte pernas" src="mulher-pernas.webp?v=0.8.1" alt="">
-                <img class="parte braco-esq" src="mulher-braco-esq.webp?v=0.8.1" alt="">
-                <img class="parte braco-dir" src="mulher-braco-dir.webp?v=0.8.1" alt="">
-                <img class="parte saia" src="mulher-saia.webp?v=0.8.1" alt="">
-                <img class="parte torso" src="mulher-torso.webp?v=0.8.1" alt="">
-                <img class="parte cabeca" src="mulher-cabeca.webp?v=0.8.1" alt="">
+                <img class="parte pernas" src="mulher-pernas.webp?v=0.8.2" alt="">
+                <img class="parte braco-esq" src="mulher-braco-esq.webp?v=0.8.2" alt="">
+                <img class="parte braco-dir" src="mulher-braco-dir.webp?v=0.8.2" alt="">
+                <img class="parte saia" src="mulher-saia.webp?v=0.8.2" alt="">
+                <img class="parte torso" src="mulher-torso.webp?v=0.8.2" alt="">
+                <img class="parte cabeca" src="mulher-cabeca.webp?v=0.8.2" alt="">
             </div>
             <div id="sombraPersonagem" class="sombra-personagem"></div>
         </div>
@@ -896,7 +896,7 @@
         // 🔄 Atualização em tempo real: confere a versão publicada ao abrir,
         // ao voltar para a aba e a cada 30s. Só avisa se for mais nova,
         // uma vez só, com botão de atualizar e de dispensar.
-        const VERSAO_ATUAL = "0.8.1";
+        const VERSAO_ATUAL = "0.8.2";
         let avisoAtualizacaoMostrado = false;
         function versaoMaisNova(publicada, atual) {
             let p = publicada.split(".").map(Number);
@@ -922,12 +922,22 @@
                     let botao = document.createElement("button");
                     botao.textContent = "Atualizar";
                     botao.style.cssText = "background:#e8d9a0;color:#17131f;border:none;border-radius:999px;padding:8px 16px;font-family:'Crimson Text',serif;font-size:1rem;font-weight:bold;cursor:pointer;";
-                    botao.onclick = function() {
-                        if (navigator.serviceWorker && navigator.serviceWorker.controller) {
-                            navigator.serviceWorker.getRegistration().then(r => { if (r) r.update(); });
-                        }
-                        location.replace(location.pathname + "?v=" + dados.versao);
+                    botao.style.pointerEvents = "auto";
+                    aviso.style.pointerEvents = "auto";
+                    let atualizar = function(ev) {
+                        ev.preventDefault(); ev.stopPropagation();
+                        botao.textContent = "Atualizando…";
+                        let destino = location.pathname + "?v=" + dados.versao + "&t=" + Date.now();
+                        let ir = function() { location.replace(destino); };
+                        if (window.caches && caches.keys) {
+                            caches.keys().then(function(chaves) {
+                                return Promise.all(chaves.map(function(c){ return caches.delete(c); }));
+                            }).then(ir).catch(ir);
+                            setTimeout(ir, 900);
+                        } else ir();
                     };
+                    botao.addEventListener("click", atualizar);
+                    botao.addEventListener("touchend", atualizar, { passive: false });
                     let fechar = document.createElement("button");
                     fechar.textContent = "✕";
                     fechar.setAttribute("aria-label", "Dispensar");
@@ -956,7 +966,7 @@
             if (!caixa || caixa.children.length > 14) return;
             let folha = document.createElement("img");
             folha.className = "folha-caindo";
-            folha.src = "folha-" + (1 + Math.floor(Math.random() * 3)) + ".webp?v=0.8.1";
+            folha.src = "folha-" + (1 + Math.floor(Math.random() * 3)) + ".webp?v=0.8.2";
             folha.alt = "";
             folha.style.left = (Math.random() * 92) + "%";
             folha.style.width = (20 + Math.random() * 18) + "px";
@@ -1443,6 +1453,6 @@
             }
         }
     </script>
-    <div style="position:fixed;right:8px;bottom:6px;font-size:0.65rem;color:rgba(255,255,255,0.35);font-family:'Crimson Text',serif;pointer-events:none;z-index:10;">Samsara Zero · v0.8.1</div>
+    <div style="position:fixed;right:8px;bottom:6px;font-size:0.65rem;color:rgba(255,255,255,0.35);font-family:'Crimson Text',serif;pointer-events:none;z-index:10;">Samsara Zero · v0.8.2</div>
 </body>
 </html>
